@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --text: #c9d1d9;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --accent2: #3fb950;
+  --border: #30363d;
+}
+
+:root[data-theme="developer"] {
+  --bg: #000000;
+  --surface: #050a05;
+  --text: #00ff41;
+  --muted: #00b32c;
+  --accent: #00ff41;
+  --accent2: #00cc33;
+  --border: #0a3d0a;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+:root[data-theme="developer"] body {
+  background-image: linear-gradient(to bottom, rgba(0, 255, 65, 0.025) 50%, transparent 50%);
+  background-size: 100% 4px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.glow-border {
+  position: relative;
+  border-radius: 0.75rem;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background: conic-gradient(from var(--angle),
+      var(--accent),
+      var(--accent2),
+      transparent 40%,
+      var(--accent));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: glow-spin 4s linear infinite;
+}
+
+.glow-border:hover::before {
+  opacity: 0.75;
+}
+
+.glow-border>* {
+  position: relative;
+  z-index: 1;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes glow-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-border::before {
+    animation: none;
+  }
+}
+
+.visual-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.visual-scroll::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-radius: 9999px;
+}
+
+.visual-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+.visual-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

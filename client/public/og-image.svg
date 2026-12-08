@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0d1117" />
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#161b22" stroke="#30363d" stroke-width="2" />
+  <text x="104" y="150" fill="#3fb950" font-family="monospace" font-size="24">recruiter.quickview // open to work</text>
+  <text x="104" y="255" fill="#c9d1d9" font-family="monospace" font-size="64" font-weight="700">Sumit Kumar</text>
+  <text x="104" y="330" fill="#58a6ff" font-family="monospace" font-size="34">Software Development Engineer | MERN &amp; AI Web</text>
+  <text x="104" y="415" fill="#8b949e" font-family="sans-serif" font-size="28">1.1M analytics records, LLM chatbot &amp; 200K+ KPI automation at Bharti Airtel.</text>
+  <text x="104" y="510" fill="#c9d1d9" font-family="monospace" font-size="22">React.js · Node.js · Express · MongoDB · Flask · Python · C++</text>
+</svg>
