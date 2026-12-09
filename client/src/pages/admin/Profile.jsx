@@ -17,6 +17,9 @@ export default function ProfilePanel() {
     availability: "",
     email: "",
     openToWork: true,
+    socials: { github: "", linkedin: "", x: "", leetcode: "" },
+    quickFacts: [],
+    roles: [],
   });
   const [uploadingResume, setUploadingResume] = useState(false);
 
@@ -35,6 +38,14 @@ export default function ProfilePanel() {
             availability: p.availability || "",
             email: p.email || "",
             openToWork: Boolean(p.openToWork),
+            socials: {
+              github: p.socials?.github || "",
+              linkedin: p.socials?.linkedin || "",
+              x: p.socials?.x || "",
+              leetcode: p.socials?.leetcode || "",
+            },
+            quickFacts: Array.isArray(p.quickFacts) ? p.quickFacts : [],
+            roles: Array.isArray(p.roles) ? p.roles : [],
           });
         }
       })
@@ -118,6 +129,26 @@ export default function ProfilePanel() {
         onChange={(e) => setForm((f) => ({ ...f, avatar: e.target.value }))}
         className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs text-[var(--text)]"
       />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <input
+          type="url"
+          placeholder="GitHub URL"
+          value={form.socials.github}
+          onChange={(e) =>
+            setForm((f) => ({ ...f, socials: { ...f.socials, github: e.target.value } }))
+          }
+          className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs text-[var(--text)]"
+        />
+        <input
+          type="url"
+          placeholder="LinkedIn URL"
+          value={form.socials.linkedin}
+          onChange={(e) =>
+            setForm((f) => ({ ...f, socials: { ...f.socials, linkedin: e.target.value } }))
+          }
+          className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs text-[var(--text)]"
+        />
+      </div>
 
       <div className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">

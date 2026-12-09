@@ -55,6 +55,8 @@ describe("Swagger & Seeded Public/Protected APIs", () => {
       });
     expect(authPut.status).toBe(200);
     expect(authPut.body.data.name).toBe("Aarav Sen Updated");
+    expect(authPut.body.data.quickFacts.length).toBeGreaterThan(0);
+    expect(authPut.body.data.socials.github).toBeTruthy();
   });
 
   it("supports projects filtering, slug lookup, and admin CRUD", async () => {
